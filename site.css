@@ -555,11 +555,6 @@ nav a:hover,
     margin-left: 170px;
 }
 
-.home #SITE_FOOTER {
-    background-color: #333333;
-    color: #FFFFFF;
-}
-
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1100px) {
     .hero-image {
