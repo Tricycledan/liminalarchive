@@ -175,7 +175,8 @@ nav a:focus-visible,
     left: 0;
     z-index: 200;
     width: 320px;
-    max-height: 400px;
+    max-width: calc(100vw - 40px);
+    max-height: min(400px, calc(100vh - 160px));
     overflow-y: auto;
     padding: 10px;
     background-color: var(--bg-secondary);
@@ -191,8 +192,14 @@ nav a:focus-visible,
     border-bottom: 1px solid #2a2a2a;
 }
 
-#searchResults a:hover {
+#searchResults a:hover,
+#searchResults a:focus-visible {
     background-color: #2a2a2a;
+}
+
+#searchResults a:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: -2px;
 }
 
 .result-title {
@@ -233,6 +240,16 @@ nav a:focus-visible,
     font-size: 12px;
     color: #999;
     font-style: italic;
+}
+
+/* Read out by screen readers, not shown */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* ---------- Section pages ---------- */
@@ -328,6 +345,140 @@ nav a:focus-visible,
 
 .pdf-link:hover .pdf-icon {
     opacity: 0.7;
+}
+
+.publication-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.publication-title a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Reading pages ---------- */
+.work-hero {
+    height: 30vh;
+    min-height: 220px;
+}
+
+.work {
+    padding: 40px 0 60px;
+}
+
+.work-header,
+.work-text {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.work-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.work-header h1 {
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--red-heading);
+    margin: 10px 0;
+}
+
+.work-series {
+    font-style: italic;
+}
+
+.work-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.work-button {
+    padding: 8px 16px;
+    background: none;
+    border: 1px solid #767676;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.work-button:hover {
+    border-color: var(--red-text);
+    color: var(--red-text);
+}
+
+.work-button:focus-visible,
+.publication-title a:focus-visible,
+.text-link:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 4px;
+}
+
+.citation {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #262626;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.citation p {
+    margin-bottom: 14px;
+    color: #CCCCCC;
+    overflow-wrap: anywhere;
+}
+
+.copy-status {
+    min-height: 1.6em;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.work-text {
+    color: #CCCCCC;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.work-text h2 {
+    margin: 48px 0 20px;
+    color: var(--red-heading);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+.work-text p,
+.work-text ol {
+    margin-bottom: 1.2em;
+}
+
+.work-text ol {
+    padding-left: 1.6em;
+}
+
+.work-text li {
+    margin-bottom: 0.8em;
+}
+
+.work-aside {
+    margin: 36px 0;
+    padding: 24px 24px 8px;
+    background-color: #262626;
+    border-left: 3px solid var(--red-heading);
+}
+
+.work-aside h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
 }
 
 /* ---------- Home page ---------- */
@@ -563,6 +714,10 @@ nav a:focus-visible,
     .title-section .description {
         font-size: 16px;
         max-width: 400px;
+    }
+
+    .work-header h1 {
+        font-size: clamp(28px, 8.5vw, 40px);
     }
 
     .publication-box {

@@ -11,42 +11,48 @@
         "title": "Chemical Works",
         "category": "Archive",
         "description": "Texts on alchemy, chemistry, and the transformation of matter",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-commentaries",
         "title": "Commentaries",
         "category": "Archive",
         "description": "Critical commentary and analysis on philosophical and esoteric texts",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-fringe",
         "title": "Fringe",
         "category": "Archive",
         "description": "Works on the margins of accepted thought and heterodox inquiry",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-guest",
         "title": "Guest Contributions",
         "category": "Archive",
         "description": "Writings contributed by fellow seekers and collaborators",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-human",
         "title": "Human Condition",
         "category": "Archive",
         "description": "Reflections on mortality, consciousness, suffering, and the nature of being",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-meditation",
         "title": "Meditation",
         "category": "Archive",
         "description": "Texts on contemplative practice, stillness, and interior life",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-mysticism",
@@ -60,20 +66,23 @@
         "title": "On Philosophy",
         "category": "Archive",
         "description": "Eastern and Western philosophical texts and inquiry",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "page-psychotropics",
         "title": "Psychotropics",
         "category": "Archive",
         "description": "Works on altered states, entheogenic substances, and consciousness expansion",
-        "url": "coming-soon.html"
+        "url": "coming-soon.html",
+        "status": "coming-soon"
     },
     {
         "id": "doc-ritual-1",
         "title": "The Ritual: A Symbiosis",
         "category": "Mysticism — The Ritual Series",
-        "description": "Tractus. Spring 2025. An exploration of ritual as a living, reciprocal practice.",
-        "url": "pdfs/TricycleDan_Ritual1.pdf"
+        "description": "How ritual carries the values of a mythology and forms a symbiosis with the mystic. Spring 2025.",
+        "url": "the-ritual.html",
+        "fullText": true
     }
 ]
