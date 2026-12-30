@@ -3,6 +3,7 @@
  *
  * Entries come from titles.json. Each needs a "title" and a "url", and can have:
  *   "author", "category", "description"
+ *   For a work, "category" is "Section · Type — Series"
  *   "status": "coming-soon"  listed after published pages and labelled
  *   "fullText": "….txt"      a plain text copy of the PDF, so its words are searched too
  * "url" and "fullText" are relative to the folder this script is in.

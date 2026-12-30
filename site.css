@@ -2,7 +2,8 @@
 
 /* ---------- Font ----------
    Inknut Antiqua, hosted here so visitors' browsers don't contact Google. Licence: fonts/OFL.txt.
-   Browsers download only the files whose characters or weight a page uses. */
+   Browsers download only the files whose characters and weight a page uses. Every page also
+   preloads the regular Latin file, so update those links if it is renamed. */
 
 @font-face {
     font-family: 'Inknut Antiqua';
