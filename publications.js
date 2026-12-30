@@ -3,7 +3,10 @@
  *
  * Load this on every page that has these buttons. To add a publication, copy a whole
  * .publication-box from mysticism.html and give its .citation a new id, matching the
- * aria-controls of its "Cite this" button.
+ * aria-controls of its "Cite this" button. The label in square brackets is the section,
+ * then the type of document: [Mysticism · Tractus]. Use the same label under Recent
+ * Additions in index.html and in the "category" in titles.json, and add the PDF to
+ * sitemap.xml.
  */
 
 (function () {
