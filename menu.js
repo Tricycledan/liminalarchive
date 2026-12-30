@@ -3,9 +3,14 @@
  *
  * Opens and closes the menu by click, tap or keyboard.
  * Hovering with a mouse still opens it through CSS.
+ *
+ * Also keeps the year in the footer current.
  */
 
 (function () {
+    const year = document.querySelector('.current-year');
+    if (year) year.textContent = new Date().getFullYear();
+
     const toggle = document.querySelector('.menu-toggle');
     if (!toggle) return;
 
