@@ -1,0 +1,37 @@
+/**
+ * The Liminal Archive — Archive menu
+ *
+ * Opens and closes the menu by click, tap or keyboard.
+ * Hovering with a mouse still opens it through CSS.
+ */
+
+(function () {
+    const toggle = document.querySelector('.menu-toggle');
+    if (!toggle) return;
+
+    const item = toggle.parentElement;
+
+    function setOpen(open) {
+        item.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => {
+        setOpen(!item.classList.contains('menu-open'));
+    });
+
+    document.addEventListener('click', e => {
+        if (!item.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !item.classList.contains('menu-open')) return;
+        if (item.contains(document.activeElement)) toggle.focus();
+        setOpen(false);
+    });
+
+    // Close when keyboard focus moves on to something outside the menu
+    item.addEventListener('focusout', e => {
+        if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+    });
+})();

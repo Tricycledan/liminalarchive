@@ -1,0 +1,117 @@
+/* Shared styles, loaded after each page's own <style> block. */
+
+/* ---------- Archive menu ---------- */
+.menu-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+    color: var(--red);
+}
+
+nav a:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 4px;
+}
+
+nav ul ul {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+nav li.menu-open > ul {
+    display: block;
+    z-index: 101;
+}
+
+/* Touch screens keep :hover after a tap, so only the button opens the menu there. */
+@media (hover: none) {
+    nav li:not(.menu-open):hover > ul {
+        display: none;
+    }
+}
+
+/* ---------- Sections with nothing published yet ---------- */
+.coming-soon {
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* ---------- Home page title ---------- */
+@media (max-width: 1100px) {
+    .hero-image {
+        height: 60vh;
+        min-height: 320px;
+        max-height: 520px;
+        object-fit: cover;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 5vw, 49px);
+        letter-spacing: 0.2em;
+        /* Balances the trailing letter-spacing so the title sits centred. */
+        padding-left: 0.2em;
+        white-space: normal;
+    }
+
+    .hero-content p {
+        white-space: normal;
+    }
+}
+
+/* ---------- Home page tiles on small tablets ---------- */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .categories {
+        grid-template-columns: repeat(3, minmax(0, 270px));
+        grid-gap: 30px;
+        margin: 0 20px;
+    }
+
+    .category-item {
+        width: 100%;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+    .nav-left {
+        position: relative;
+        margin-left: 0;
+    }
+
+    /* The menu lines up with the left edge so it fits narrow phones. */
+    .nav-left > li {
+        position: static;
+        margin: 10px 28px 10px 0;
+    }
+
+    nav ul ul {
+        position: absolute;
+        width: 230px;
+        padding: 6px 0;
+        background-color: var(--bg-secondary);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    nav ul ul li {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul ul a {
+        display: block;
+        padding: 9px 20px;
+    }
+}

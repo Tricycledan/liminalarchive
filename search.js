@@ -133,6 +133,11 @@
     });
 
     function navigateToFirst(term) {
+        if (!term) {
+            searchBar.focus();
+            return;
+        }
+
         const first = searchData
             .map(item => ({ item, score: scoreItem(item, term) }))
             .filter(x => x.score > 0)
