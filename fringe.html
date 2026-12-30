@@ -451,6 +451,7 @@
             font-style: italic;
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -461,8 +462,8 @@
                 <div class="nav-left">
                     <li><a href="index.html">HOME</a></li>
                     <li>
-                        <a href="#" aria-haspopup="true">Archive</a>
-                        <ul aria-label="Archive Sections">
+                        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="archiveMenu">Archive</button>
+                        <ul id="archiveMenu" aria-label="Archive Sections">
                             <li><a href="chemical-works.html">Chemical Works</a></li>
                             <li><a href="commentaries.html">Commentaries</a></li>
                             <li><a href="fringe.html" aria-current="page">Fringe</a></li>
@@ -501,29 +502,13 @@
             </div>
         </section>
 
-        <section class="publications site-margin">
-            <div class="publication-box">
-                <h5>1 / Publication Title</h5>
-                <p>Describe the publication and include any relevant details.</p>
-                <img src="images/pdf-icon.png" alt="PDF" class="pdf-icon">
-            </div>
-            <div class="publication-box">
-                <h5>2 / Publication Title</h5>
-                <p>Describe the publication and include any relevant details.</p>
-                <img src="images/pdf-icon.png" alt="PDF" class="pdf-icon">
-            </div>
-            <div class="publication-box">
-                <h5>3 / Publication Title</h5>
-                <p>Describe the publication and include any relevant details.</p>
-                <img src="images/pdf-icon.png" alt="PDF" class="pdf-icon">
-            </div>
-        </section>
     </main>
 
     <footer id="SITE_FOOTER">
         <span class="quote">Quod Latet, Se Aperit Quaerenti</span>
         <span class="copyright">© 2025 The Liminal Archive</span>
     </footer>
+    <script src="menu.js"></script>
     <script src="search.js"></script>
 </body>
 

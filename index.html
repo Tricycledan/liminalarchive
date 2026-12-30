@@ -604,6 +604,7 @@
             font-style: italic;
         }
     </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -613,17 +614,17 @@
                 <div class="nav-left">
                     <li><a href="index.html" aria-current="page">HOME</a></li>
                     <li>
-                        <a href="#" aria-haspopup="true">Archive</a>
-                        <ul aria-label="Archive Sections">
+                        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="archiveMenu">Archive</button>
+                        <ul id="archiveMenu" aria-label="Archive Sections">
                             <li><a href="chemical-works.html">Chemical Works</a></li>
-                            <li><a href="">Commentaries</a></li>
-                            <li><a href="">Fringe</a></li>
-                            <li><a href="">Guest Contributions</a></li>
-                            <li><a href="">Human Condition</a></li>
-                            <li><a href="">Meditation</a></li>
-                            <li><a href="">Mysticism</a></li>
-                            <li><a href="">Philosophy</a></li>
-                            <li><a href="">Psychotropics</a></li>
+                            <li><a href="commentaries.html">Commentaries</a></li>
+                            <li><a href="fringe.html">Fringe</a></li>
+                            <li><a href="guest-contributions.html">Guest Contributions</a></li>
+                            <li><a href="human-condition.html">Human Condition</a></li>
+                            <li><a href="meditation.html">Meditation</a></li>
+                            <li><a href="mysticism.html">Mysticism</a></li>
+                            <li><a href="philosophy.html">Philosophy</a></li>
+                            <li><a href="psychotropics.html">Psychotropics</a></li>
                         </ul>
                     </li>
                 </div>
@@ -650,38 +651,38 @@
         <section class="categories site-margin">
             <!-- Row 1 -->
             <div class="category-item">
-                <a href="#">
+                <a href="chemical-works.html">
                     <img src="images/chem_tn.jpg" alt="Chemical Works" width="270" height="343" loading="lazy">
                     <p>Chemical Works</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="commentaries.html">
                     <img src="images/commentaries_tn.jpg" alt="Commentaries" width="270" height="343" loading="lazy">
                     <p>Commentaries</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="fringe.html">
                     <img src="images/fringe_tn.jpg" alt="Fringe" width="270" height="343" loading="lazy">
                     <p>Fringe</p>
                 </a>
             </div>
             <!-- Row 2 -->
             <div class="category-item">
-                <a href="#">
+                <a href="guest-contributions.html">
                     <img src="images/guest_tn.jpg" alt="Guest Contributions" width="270" height="343" loading="lazy">
                     <p>Guest Contributions</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="human-condition.html">
                     <img src="images/human_tn.jpg" alt="Human Condition" width="270" height="343" loading="lazy">
                     <p>Human Condition</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="meditation.html">
                     <img src="images/meditation_tn.jpg" alt="Meditation" width="270" height="343" loading="lazy">
                     <p>Meditation</p>
                 </a>
@@ -694,13 +695,13 @@
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="philosophy.html">
                     <img src="images/phil_tn.jpg" alt="Philosophy" width="270" height="343" loading="lazy">
                     <p>Philosophy</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="#">
+                <a href="psychotropics.html">
                     <img src="images/psychotropics_tn.jpg" alt="Psychotropics" width="270" height="343" loading="lazy">
                     <p>Psychotropics</p>
                 </a>
@@ -727,6 +728,7 @@
         <span class="quote">Quod Latet, Se Aperit Quaerenti</span>
         <span class="copyright">© 2025 The Liminal Archive</span>
     </footer>
+    <script src="menu.js"></script>
     <script src="search.js"></script>
 </body>
 
