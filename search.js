@@ -15,6 +15,9 @@
 
     let searchData = [];
 
+    // Entries in titles.json are relative to the site root, whatever page we are on
+    const resolveUrl = url => new URL(url, new URL(base, document.baseURI)).href;
+
     const searchBar    = document.getElementById('searchBar');
     const searchButton = document.getElementById('searchButton');
     const resultsDiv   = document.getElementById('searchResults');
@@ -104,7 +107,7 @@
 
         scored.forEach(({ item }) => {
             const entry = document.createElement('a');
-            entry.href  = item.url;
+            entry.href  = resolveUrl(item.url);
             // Open PDFs in a new tab
             if (item.url && item.url.endsWith('.pdf')) entry.target = '_blank';
 
@@ -145,9 +148,9 @@
 
         if (first) {
             if (first.item.url.endsWith('.pdf')) {
-                window.open(first.item.url, '_blank');
+                window.open(resolveUrl(first.item.url), '_blank');
             } else {
-                window.location.href = first.item.url;
+                window.location.href = resolveUrl(first.item.url);
             }
         } else {
             showResults(term);
