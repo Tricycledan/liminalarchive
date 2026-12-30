@@ -3,7 +3,7 @@
  *
  * Entries come from titles.json. An entry can have:
  *   "status": "coming-soon"  listed after published pages and labelled
- *   "fullText": true         the words of its reading page are searched too
+ *   "fullText": "….txt"      a plain text copy of the PDF, so its words are searched too
  *
  * Every word typed has to match, in any order. If nothing matches, words
  * one letter away are tried, so small typing mistakes still find results.
@@ -64,14 +64,13 @@
 
     async function loadText(entry) {
         try {
-            const response = await fetch(resolveUrl(entry.url));
+            const response = await fetch(resolveUrl(entry.fullText));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-            entry.text = page.querySelector('.work-text').textContent.replace(/\s+/g, ' ').trim();
+            entry.text = (await response.text()).replace(/\s+/g, ' ').trim();
             index(entry);
         } catch (err) {
             // Search still works on the title and description
-            console.error(`[Search] Could not read the text of ${entry.url}:`, err.message);
+            console.error(`[Search] Could not load ${entry.fullText}:`, err.message);
         }
     }
 
@@ -185,13 +184,17 @@
 
         resultsDiv.replaceChildren(...found.map(entry => {
             const link  = Object.assign(document.createElement('a'), { href: resolveUrl(entry.url) });
+            // PDFs open in a new tab
+            if (entry.url.endsWith('.pdf')) link.target = '_blank';
+
             const title = makeSpan('result-title');
             const meta  = makeSpan('result-meta');
             const category = makeSpan('result-category');
             const text  = makeSpan('result-snippet');
 
             addText(title, entry.title, typedWords, matches);
-            category.textContent = entry.status === 'coming-soon' ? `${entry.category} — Coming soon` : entry.category;
+            category.textContent = entry.status === 'coming-soon' ? `${entry.category} — Coming soon`
+                : entry.category + (link.target ? ' — PDF' : '');
             addText(text, snippet(entry, typedWords, matches), typedWords, matches);
             meta.append(category, text);
             link.append(title, meta);

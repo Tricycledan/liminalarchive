@@ -363,122 +363,45 @@ nav a:hover,
     text-decoration: underline;
 }
 
-/* ---------- Reading pages ---------- */
-.work-hero {
-    height: 30vh;
-    min-height: 220px;
-}
-
-.work {
-    padding: 40px 0 60px;
-}
-
-.work-header,
-.work-text {
-    max-width: 720px;
-    margin: 0 auto;
-}
-
-.work-header {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.work-header h1 {
-    font-size: 44px;
-    font-weight: 400;
-    line-height: 1.3;
-    color: var(--red-heading);
-    margin: 10px 0;
-}
-
-.work-series {
-    font-style: italic;
-}
-
-.work-actions {
+/* ---------- Copy link and Cite this ---------- */
+.publication-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 24px;
+    gap: 10px;
+    margin-top: 14px;
 }
 
-.work-button {
-    padding: 8px 16px;
+.small-button {
+    padding: 5px 12px;
     background: none;
-    border: 1px solid #767676;
+    border: 1px solid #8A8A8A;
     border-radius: 4px;
-    color: var(--text-secondary);
+    color: #CCCCCC;
     font-family: inherit;
-    font-size: 14px;
-    line-height: 1.6;
-    text-decoration: none;
+    font-size: 13px;
     cursor: pointer;
 }
 
-.work-button:hover {
-    border-color: var(--red-text);
-    color: var(--red-text);
+.small-button:hover {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
 }
 
 .citation {
-    margin-top: 20px;
-    padding: 20px;
+    margin-top: 14px;
+    padding: 14px;
     background-color: #262626;
-    border-radius: 8px;
-    font-size: 14px;
+    border-radius: 6px;
 }
 
-.citation p {
-    margin-bottom: 14px;
-    color: #CCCCCC;
+.citation-text {
+    margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
 
-.copy-status {
-    min-height: 1.6em;
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.work-text {
-    color: #CCCCCC;
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.work-text h2 {
-    margin: 48px 0 20px;
-    color: var(--red-heading);
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-}
-
-.work-text p,
-.work-text ol {
-    margin-bottom: 1.2em;
-}
-
-.work-text ol {
-    padding-left: 1.6em;
-}
-
-.work-text li {
-    margin-bottom: 0.8em;
-}
-
-.work-aside {
-    margin: 36px 0;
-    padding: 24px 24px 8px;
-    background-color: #262626;
-    border-left: 3px solid var(--red-heading);
-}
-
-.work-aside h3 {
-    margin-bottom: 12px;
-    font-size: 18px;
+.copy-status:not(:empty) {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
 }
 
 /* ---------- Home page ---------- */
@@ -751,10 +674,6 @@ nav a:hover,
     .title-section .description {
         font-size: 16px;
         max-width: 400px;
-    }
-
-    .work-header h1 {
-        font-size: clamp(28px, 8.5vw, 40px);
     }
 
     .publication-box {
