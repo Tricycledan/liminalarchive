@@ -4,643 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="The Liminal Archive: Exploring the boundaries of knowledge, consciousness, and human experience">
-
-    <!-- SEO and Social Media Meta Tags -->
-    <meta property="og:title" content="The Liminal Archive">
-    <meta property="og:description"
-        content="Exploring the boundaries of knowledge, consciousness, and human experience">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-
     <title>The Liminal Archive</title>
-
-    <!-- Preload Font -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap"
-        as="style" onload="this.rel='stylesheet'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet">
-    </noscript>
-
-    <style>
-        /* Dark Theme Reset */
-        :root {
-            --bg-primary: #1A1A1A;
-            --bg-secondary: #1e1e1e;
-            --text-primary: #A0A0A0;
-            --text-secondary: #b0b0b0;
-            --accent-color: #4a4a4a;
-            --red: #A10129;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: all 0.3s ease;
-        }
-
-        body {
-            font-family: 'Inknut Antiqua', serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-
-        .site-margin {
-            margin-left: 170px;
-            margin-right: 170px;
-        }
-
-        #SITE_HEADER {
-            background-color: rgba(0, 0, 0, 0.9);
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            width: 100vw;
-            margin: 0;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0;
-            margin: 0 170px;
-            width: auto;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-        }
-
-        nav li {
-            position: relative;
-            margin: 0 20px;
-            display: inline-block;
-        }
-
-        nav a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            font-family: 'Inknut Antiqua', serif;
-        }
-
-        nav a:hover {
-            color: var(--red);
-        }
-
-        nav ul ul {
-            display: none;
-            position: absolute;
-            background-color: var(--bg-secondary);
-            min-width: 200px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            border-radius: 4px;
-            padding: 10px 0;
-            top: 100%;
-            left: 0;
-            transform: none;
-            margin-left: 0;
-        }
-
-        nav li:hover>ul {
-            display: block;
-            z-index: 101;
-        }
-
-        nav ul ul li {
-            margin: 0;
-            padding: 10px 20px;
-        }
-
-        .nav-right {
-            margin-left: auto;
-            margin-right: 0;
-            padding-right: 20px;
-        }
-
-        .nav-right a {
-            font-weight: 400;
-            font-size: 12px;
-        }
-
-        /* Specific styling for REGISTRVM QVAERENTIVM */
-        .nav-registry a {
-            color: var(--red);
-            /* Permanently red */
-        }
-
-        .nav-registry a:hover {
-            color: #808080;
-            /* Grey on hover */
-        }
-
-        .search-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-        }
-
-        #searchButton {
-            background-color: var(--red);
-            color: #D0D0D0;
-            border: none;
-            padding: 0;
-            width: 70px;
-            height: 32px;
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 14px;
-            cursor: pointer;
-            margin-left: 0px;
-            border-radius: 0;
-            transition: background-color 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #searchButton:hover {
-            background-color: #800020;
-        }
-
-        #searchBar {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            border: 1px solid var(--accent-color);
-            padding: 6px 12px;
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 14px;
-            width: 240px;
-            height: 32px;
-            border-radius: 0px;
-        }
-
-        #searchBar:focus {
-            outline: none;
-            border-color: var(--red);
-            color: var(--text-secondary);
-        }
-
-        #searchBar::placeholder {
-            color: var(--text-primary);
-            opacity: 0.7;
-        }
-
-        #searchResults {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: auto;
-            background-color: var(--bg-secondary);
-            width: 240px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            border-radius: 0px;
-            padding: 10px;
-            z-index: 102;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-
-        #searchResults p {
-            margin: 5px 0;
-            font-size: 14px;
-        }
-
-        #searchResults a {
-            color: var(--text-primary);
-            text-decoration: none;
-            display: block;
-            padding: 8px 10px;
-        }
-
-        #searchResults a:hover {
-            color: var(--red);
-        }
-
-        /* Hero Section Styling */
-        .hero {
-            position: relative;
-            width: 100vw;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .hero-image {
-            width: 100%;
-            height: auto;
-            max-height: 100vh;
-            display: block;
-            object-fit: contain;
-        }
-
-        .hero-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #CCCCCC;
-            padding: 0 20px;
-            background: transparent;
-        }
-
-        .hero-content h1 {
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 49px;
-            font-weight: 400;
-            letter-spacing: 0.49em;
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
-            color: #CCCCCC;
-            white-space: nowrap;
-        }
-
-        .hero-content p {
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 1rem;
-            white-space: nowrap;
-            color: #CCCCCC;
-        }
-
-        .hero-button {
-            display: inline-block;
-            padding: 15px 10px;
-            background-color: var(--red);
-            color: #fff;
-            font-size: 18px;
-            font-weight: 400;
-            text-decoration: none;
-            border-radius: 5px;
-            margin: 20px auto;
-            white-space: nowrap;
-            text-align: center;
-            transition: background-color 0.3s ease;
-        }
-
-        .hero-button:hover {
-            background-color: #85061f;
-        }
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(3, 270px);
-            /* 3 columns of 270px each */
-            grid-template-rows: repeat(3, auto);
-            /* 3 rows */
-            grid-gap: 50px 70px;
-            /* 50px vertical, 70px horizontal */
-            justify-content: center;
-            /* Centers the grid horizontally */
-            padding: 50px 0;
-            max-width: 1100px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .category-item {
-            text-align: center;
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            position: relative;
-            width: 270px;
-            height: 343px;
-        }
-
-        .category-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: opacity 0.3s ease;
-        }
-
-        .category-item:hover {
-            transform: scale(1.05);
-        }
-
-        .category-item:hover img {
-            opacity: 0.8;
-        }
-
-        .category-item p {
-            padding: 15px;
-            font-size: 1.4rem;
-            color: var(--red);
-            font-family: 'Inknut Antiqua', serif;
-            background-color: rgba(30, 30, 30, 0.7);
-            height: 80px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-        }
-
-        .category-item a {
-            text-decoration: none;
-            color: var(--red);
-        }
-
-        #recent-additions {
-            background-color: var(--bg-secondary);
-            padding: 50px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        #recent-additions h2 {
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 56px;
-            font-weight: 400;
-            text-align: layout;
-            grid-column: 1;
-        }
-
-        .recent-items {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            grid-column: 2;
-        }
-
-        .publication-box {
-            padding: 20px;
-            background-color: #333333;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        .publication-box h5 {
-            font-family: 'Inknut Antiqua', serif;
-            color: var(--red);
-            margin-bottom: 10px;
-            font-size: 20px;
-            font-weight: 400;
-        }
-
-        .publication-box p {
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 14px;
-            font-weight: 400;
-            color: #CCCCCC;
-        }
-
-        .publication-box .pdf-icon {
-            position: absolute;
-            top: 50%;
-            right: 20px;
-            transform: translateY(-50%);
-            width: 80px;
-            height: auto;
-            transition: opacity 0.3s ease;
-            cursor: pointer;
-        }
-
-        .pdf-link {
-            display: block;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .pdf-link:hover .pdf-icon {
-            opacity: 0.7;
-        }
-
-        #recent-additions .content-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 20px;
-        }
-
-        #SITE_FOOTER {
-            background-color: #333333;
-            color: #FFFFFF;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        #SITE_FOOTER .quote {
-            font-size: 22px;
-            font-weight: 400;
-            color: #FFFFFF;
-            letter-spacing: 0.45em;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        #SITE_FOOTER .copyright {
-            font-size: 14px;
-            color: #FFFFFF;
-            display: block;
-            text-align: left;
-            margin-left: 170px;
-        }
-
-        @media screen and (max-width: 768px) {
-
-            .site-margin,
-            nav ul,
-            #SITE_FOOTER .copyright {
-                margin-left: 20px;
-                margin-right: 20px;
-            }
-
-            .hero-content h1 {
-                font-size: 32px;
-            }
-
-            .hero-content p {
-                font-size: 0.9rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-                padding: 10px 20px;
-                margin: 0;
-                width: 100%;
-                align-items: flex-start;
-            }
-
-            .nav-left {
-                margin-left: 20px;
-            }
-
-            nav ul ul {
-                position: static;
-                box-shadow: none;
-                background-color: var(--bg-primary);
-                padding: 0;
-                width: 100%;
-            }
-
-            nav li {
-                margin: 10px 0;
-            }
-
-            .nav-right {
-                margin-left: 0;
-                padding-right: 0;
-            }
-
-            .categories {
-                grid-template-columns: 1fr;
-                /* Single column on mobile */
-                grid-template-rows: auto;
-                /* Reset rows for mobile */
-                grid-gap: 20px;
-                /* Consistent gap on mobile */
-            }
-
-            .category-item {
-                width: 100%;
-                height: 400px;
-            }
-
-            #recent-additions .content-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            #recent-additions h2 {
-                font-size: 40px;
-                text-align: center;
-            }
-
-            .hero-button {
-                margin: 20px auto;
-            }
-
-            .search-container {
-                margin-top: 10px;
-            }
-
-            #searchBar {
-                width: 100%;
-                height: 32px;
-            }
-
-            #searchButton {
-                width: 70px;
-                height: 32px;
-            }
-
-            #searchResults {
-                width: 100%;
-                left: 0;
-                right: auto;
-                min-width: unset;
-            }
-        }
-            /* Rich search result styles */
-        #searchResults {
-            display: none;
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            background-color: var(--bg-secondary);
-            width: 320px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-            border: 1px solid var(--accent-color);
-            z-index: 200;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-        #searchResults a {
-            display: flex;
-            flex-direction: column;
-            padding: 10px 14px;
-            text-decoration: none;
-            border-bottom: 1px solid #2a2a2a;
-            transition: background-color 0.2s ease;
-        }
-        #searchResults a:hover {
-            background-color: #2a2a2a;
-        }
-        .result-title {
-            font-family: 'Inknut Antiqua', serif;
-            font-size: 13px;
-            color: var(--red);
-            margin-bottom: 3px;
-        }
-        .result-title strong { color: #cc3355; }
-        .result-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .result-category {
-            font-size: 10px;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-        .result-snippet {
-            font-size: 11px;
-            color: #888;
-            line-height: 1.4;
-        }
-        .result-snippet strong { color: #aaa; }
-        .no-results {
-            padding: 12px 14px;
-            font-size: 12px;
-            color: #666;
-            font-style: italic;
-        }
-    </style>
+    <meta name="description" content="The Liminal Archive: Exploring the boundaries of knowledge, consciousness, and human experience">
+    <link rel="canonical" href="https://liminalarchive.org/">
+    <meta property="og:url" content="https://liminalarchive.org/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Liminal Archive">
+    <meta property="og:title" content="The Liminal Archive">
+    <meta property="og:description" content="The Liminal Archive: Exploring the boundaries of knowledge, consciousness, and human experience">
+    <meta property="og:image" content="https://liminalarchive.org/images/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A red door standing in a dark field, titled The Liminal Archive">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&amp;display=swap">
     <link rel="stylesheet" href="site.css">
 </head>
 
-<body>
+<body class="home">
     <header id="SITE_HEADER">
         <nav aria-label="Main Navigation">
-            <ul>
-                <div class="nav-left">
+            <div class="nav-bar">
+                <ul class="nav-links">
                     <li><a href="index.html" aria-current="page">HOME</a></li>
                     <li>
                         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="archiveMenu">Archive</button>
                         <ul id="archiveMenu" aria-label="Archive Sections">
-                            <li><a href="chemical-works.html">Chemical Works</a></li>
-                            <li><a href="commentaries.html">Commentaries</a></li>
-                            <li><a href="fringe.html">Fringe</a></li>
-                            <li><a href="guest-contributions.html">Guest Contributions</a></li>
-                            <li><a href="human-condition.html">Human Condition</a></li>
-                            <li><a href="meditation.html">Meditation</a></li>
+                            <li><a href="coming-soon.html">Chemical Works</a></li>
+                            <li><a href="coming-soon.html">Commentaries</a></li>
+                            <li><a href="coming-soon.html">Fringe</a></li>
+                            <li><a href="coming-soon.html">Guest Contributions</a></li>
+                            <li><a href="coming-soon.html">Human Condition</a></li>
+                            <li><a href="coming-soon.html">Meditation</a></li>
                             <li><a href="mysticism.html">Mysticism</a></li>
-                            <li><a href="philosophy.html">Philosophy</a></li>
-                            <li><a href="psychotropics.html">Psychotropics</a></li>
+                            <li><a href="coming-soon.html">Philosophy</a></li>
+                            <li><a href="coming-soon.html">Psychotropics</a></li>
                         </ul>
                     </li>
-                </div>
+                </ul>
                 <div class="search-container">
-                    <input type="text" id="searchBar" placeholder="What do you seek?">
-                    <button id="searchButton">Search</button>
+                    <input type="text" id="searchBar" placeholder="What do you seek?" aria-label="Search the archive">
+                    <button type="button" id="searchButton">Search</button>
                     <div id="searchResults"></div>
                 </div>
-            </ul>
+            </div>
         </nav>
     </header>
 
     <main>
         <section class="hero" aria-labelledby="main-title">
-            <img src="images/door_hero1.jpg" alt="Hero Image" class="hero-image" width="1920" height="1080"
-                loading="lazy">
+            <img src="images/door_hero1.jpg" alt="A red door standing in a dark field" class="hero-image" width="2560" height="917">
             <div class="hero-content">
                 <h1 id="main-title">The Liminal Archive</h1>
                 <p>"There is a door by which we ascend and descend, and in the midst the void shines"<br>Enneads III.6.6
@@ -651,58 +67,58 @@
         <section class="categories site-margin">
             <!-- Row 1 -->
             <div class="category-item">
-                <a href="chemical-works.html">
-                    <img src="images/chem_tn.jpg" alt="Chemical Works" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/chem_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Chemical Works</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="commentaries.html">
-                    <img src="images/commentaries_tn.jpg" alt="Commentaries" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/commentaries_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Commentaries</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="fringe.html">
-                    <img src="images/fringe_tn.jpg" alt="Fringe" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/fringe_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Fringe</p>
                 </a>
             </div>
             <!-- Row 2 -->
             <div class="category-item">
-                <a href="guest-contributions.html">
-                    <img src="images/guest_tn.jpg" alt="Guest Contributions" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/guest_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Guest Contributions</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="human-condition.html">
-                    <img src="images/human_tn.jpg" alt="Human Condition" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/human_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Human Condition</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="meditation.html">
-                    <img src="images/meditation_tn.jpg" alt="Meditation" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/meditation_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Meditation</p>
                 </a>
             </div>
             <!-- Row 3 -->
             <div class="category-item">
                 <a href="mysticism.html">
-                    <img src="images/mysticism_tn.jpg" alt="Mysticism" width="270" height="343" loading="lazy">
+                    <img src="images/mysticism_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Mysticism</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="philosophy.html">
-                    <img src="images/phil_tn.jpg" alt="Philosophy" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/phil_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Philosophy</p>
                 </a>
             </div>
             <div class="category-item">
-                <a href="psychotropics.html">
-                    <img src="images/psychotropics_tn.jpg" alt="Psychotropics" width="270" height="343" loading="lazy">
+                <a href="coming-soon.html">
+                    <img src="images/psychotropics_tn.jpg" alt="" width="270" height="343" loading="lazy">
                     <p>Psychotropics</p>
                 </a>
             </div>
@@ -713,7 +129,7 @@
                 <h2>Recent Additions</h2>
                 <div class="recent-items">
                     <div class="publication-box">
-                        <h5>The Ritual: A Symbiosis</h5>
+                        <h3 class="publication-title">The Ritual: A Symbiosis</h3>
                         <p>[Mysticism]<i>The Ritual Series</i>.</p>
                         <a href="pdfs/TricycleDan_Ritual1.pdf" target="_blank" class="pdf-link">
                             <img src="images/pdf-icon.png" alt="Download PDF" class="pdf-icon">

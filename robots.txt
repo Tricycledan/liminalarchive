@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://liminalarchive.org/sitemap.xml
