@@ -25,7 +25,8 @@
         setOpen(!item.classList.contains('menu-open'));
     });
 
-    document.addEventListener('click', e => {
+    // iPhones don't always send "click" for blank areas
+    document.addEventListener('pointerdown', e => {
         if (!item.contains(e.target)) setOpen(false);
     });
 

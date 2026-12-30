@@ -1,5 +1,9 @@
 /**
  * The Liminal Archive — "Copy link" and "Cite this" buttons beside each publication
+ *
+ * Load this on every page that has these buttons. To add a publication, copy a whole
+ * .publication-box from mysticism.html and give its .citation a new id, matching the
+ * aria-controls of its "Cite this" button.
  */
 
 (function () {
@@ -9,6 +13,7 @@
             await navigator.clipboard.writeText(text);
             status.textContent = done;
         } catch (err) {
+            console.error('[Publications] Copy failed:', err);
             // Clipboard blocked by the browser: show the text so it can be copied by hand
             status.textContent = `Copying was blocked. Copy this instead: ${text}`;
         }

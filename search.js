@@ -1,12 +1,16 @@
 /**
  * The Liminal Archive — Search
  *
- * Entries come from titles.json. An entry can have:
+ * Entries come from titles.json. Each needs a "title" and a "url", and can have:
+ *   "author", "category", "description"
  *   "status": "coming-soon"  listed after published pages and labelled
  *   "fullText": "….txt"      a plain text copy of the PDF, so its words are searched too
+ * "url" and "fullText" are relative to the folder this script is in.
+ * Entries in the category "Navigation" are listed last.
  *
- * Every word typed has to match, in any order. If nothing matches, words
- * one letter away are tried, so small typing mistakes still find results.
+ * Every word typed has to match the start of a word, in any order. Small words
+ * such as "the" are ignored. If nothing matches, words of five letters or more
+ * may be one letter off, so small typing mistakes still find results.
  */
 
 (function () {
@@ -22,7 +26,7 @@
 
     const container = searchBar.parentElement;
     const SMALL_WORDS = new Set(['a', 'an', 'and', 'in', 'of', 'on', 'or', 'the', 'to']);
-    const WEIGHTS = { title: 10, category: 5, description: 3, text: 1 };
+    const WEIGHTS = { title: 10, author: 8, category: 5, description: 3, text: 1 };
 
     searchBar.setAttribute('autocomplete', 'off');
     const status = document.createElement('p');
@@ -31,7 +35,7 @@
     container.appendChild(status);
 
     // ---------- Words ----------
-    const plain = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const words = text => plain(text).match(/[\p{L}\p{N}]+/gu) || [];
 
     function queryWords() {
@@ -51,7 +55,7 @@
     }
 
     const startsWith = (word, typed) => word.startsWith(typed);
-    const looksLike  = (word, typed) => typed.length > 4 && isClose(word, typed);
+    const looksLike  = (word, typed) => startsWith(word, typed) || (typed.length > 4 && isClose(word, typed));
 
     // ---------- Data ----------
     let entries = null;     // null until titles.json has loaded
@@ -62,16 +66,33 @@
         for (const field of Object.keys(WEIGHTS)) entry.words[field] = words(entry[field] || '');
     }
 
+    /** Skips entries that would break the results, and says which ones. */
+    function isUsable(entry) {
+        const usable = typeof entry.title === 'string' && typeof entry.url === 'string';
+        if (!usable) console.error('[Search] Skipped an entry without a title or url:', entry);
+        return usable;
+    }
+
     async function loadText(entry) {
+        entry.textState = 'loading';
         try {
             const response = await fetch(resolveUrl(entry.fullText));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             entry.text = (await response.text()).replace(/\s+/g, ' ').trim();
             index(entry);
+            entry.textState = 'ready';
         } catch (err) {
             // Search still works on the title and description
+            entry.textState = 'failed';
             console.error(`[Search] Could not load ${entry.fullText}:`, err.message);
         }
+    }
+
+    /** Loads the texts not loaded yet, including any that failed before. */
+    function loadTexts() {
+        (entries || [])
+            .filter(entry => entry.fullText && (!entry.textState || entry.textState === 'failed'))
+            .forEach(entry => loadText(entry).then(refresh));
     }
 
     let loading = null;
@@ -82,10 +103,9 @@
                 const response = await fetch(resolveUrl('titles.json'));
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
-                data.forEach(index);
-                entries = data;
-                refresh();
-                await Promise.all(data.filter(entry => entry.fullText).map(loadText));
+                entries = data.filter(isUsable);
+                entries.forEach(index);
+                loadTexts();
             } catch (err) {
                 console.error('[Search] Could not load titles.json:', err.message);
                 failed = true;
@@ -147,6 +167,7 @@
 
         const hit = [...text.matchAll(/[\p{L}\p{N}\p{M}]+/gu)]
             .find(match => typedWords.some(typed => matches(plain(match[0]), typed)));
+        if (!hit) return entry.description || '';
         const start = hit.index < 50 ? 0 : text.lastIndexOf(' ', hit.index - 40) + 1;
         const space = text.indexOf(' ', hit.index + 80);
         const end   = space === -1 ? text.length : space;
@@ -178,7 +199,13 @@
 
         const { found, matches } = find(typedWords);
         if (!found.length) {
-            showMessage('Nothing found. The archive may not yet contain this knowledge.');
+            if (entries.some(entry => entry.textState === 'loading')) {
+                showMessage('Searching…');
+            } else if (entries.some(entry => entry.textState === 'failed')) {
+                showMessage('Nothing found, but some texts could not be searched. Please try again.');
+            } else {
+                showMessage('Nothing found. The archive may not yet contain this knowledge.');
+            }
             return;
         }
 
@@ -193,8 +220,9 @@
             const text  = makeSpan('result-snippet');
 
             addText(title, entry.title, typedWords, matches);
-            category.textContent = entry.status === 'coming-soon' ? `${entry.category} — Coming soon`
-                : entry.category + (link.target ? ' — PDF' : '');
+            const section = entry.category || '';
+            category.textContent = entry.status === 'coming-soon' ? `${section} — Coming soon`
+                : section + (link.target ? ' — PDF' : '');
             addText(text, snippet(entry, typedWords, matches), typedWords, matches);
             meta.append(category, text);
             link.append(title, meta);
@@ -205,7 +233,8 @@
 
     /** Redraws open results when data arrives, unless the visitor is already moving through them. */
     function refresh() {
-        if (container.contains(document.activeElement) && !resultsDiv.contains(document.activeElement)) show();
+        const isOpen = resultsDiv.style.display === 'block';
+        if (isOpen && !resultsDiv.contains(document.activeElement)) show();
     }
 
     // ---------- Controls ----------
@@ -220,7 +249,7 @@
         if (first) first.focus();
     }
 
-    searchBar.addEventListener('focus', () => { load(); show(); });
+    searchBar.addEventListener('focus', () => { load(); loadTexts(); show(); });
     searchBar.addEventListener('input', () => { load(); show(); });
     searchButton.addEventListener('click', goToResults);
 
@@ -244,11 +273,11 @@
         }
     });
 
-    // Close when focus or a click moves elsewhere
+    // Close when focus or a tap moves elsewhere. iPhones don't always send "click" for blank areas.
     container.addEventListener('focusout', e => {
         if (e.relatedTarget && !container.contains(e.relatedTarget)) close();
     });
-    document.addEventListener('click', e => {
+    document.addEventListener('pointerdown', e => {
         if (!container.contains(e.target)) close();
     });
 })();
