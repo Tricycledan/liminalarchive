@@ -17,8 +17,8 @@
 (function () {
     // Resolve paths from this script's own location, so search works on any
     // page, including the 404 page shown at made-up addresses.
-    const script = document.currentScript;
-    const resolveUrl = url => new URL(url, script.src).href;
+    const base = (document.currentScript && document.currentScript.src) || document.baseURI;
+    const resolveUrl = url => new URL(url, base).href;
 
     const searchBar    = document.getElementById('searchBar');
     const searchButton = document.getElementById('searchButton');
@@ -175,37 +175,49 @@
         return (start ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
     }
 
+    let announceTimer = null;
+    function announce(message, immediate = false) {
+        clearTimeout(announceTimer);
+        if (immediate || !message) {
+            status.textContent = message;
+            return;
+        }
+        announceTimer = setTimeout(() => { status.textContent = message; }, 350);
+    }
+
     function close() {
+        clearTimeout(announceTimer);
+        status.textContent = '';
         resultsDiv.style.display = 'none';
     }
 
-    function showMessage(message) {
+    function showMessage(message, immediate = false) {
         resultsDiv.replaceChildren(Object.assign(document.createElement('p'), { className: 'no-results', textContent: message }));
-        status.textContent = message;
+        announce(message, immediate);
     }
 
-    function show() {
+    function show(immediate = false) {
         const typedWords = queryWords();
         if (!typedWords.length) {
-            status.textContent = '';
+            announce('', true);
             close();
             return;
         }
         resultsDiv.style.display = 'block';
 
         if (!entries) {
-            showMessage(failed ? 'Search is unavailable right now. Please try again.' : 'Searching…');
+            showMessage(failed ? 'Search is unavailable right now. Please try again.' : 'Searching…', immediate);
             return;
         }
 
         const { found, matches } = find(typedWords);
         if (!found.length) {
             if (entries.some(entry => entry.textState === 'loading')) {
-                showMessage('Searching…');
+                showMessage('Searching…', immediate);
             } else if (entries.some(entry => entry.textState === 'failed')) {
-                showMessage('Nothing found, but some texts could not be searched. Please try again.');
+                showMessage('Nothing found, but some texts could not be searched. Please try again.', immediate);
             } else {
-                showMessage('Nothing found. The archive may not yet contain this knowledge.');
+                showMessage('Nothing found. The archive may not yet contain this knowledge.', immediate);
             }
             return;
         }
@@ -213,7 +225,10 @@
         resultsDiv.replaceChildren(...found.map(entry => {
             const link  = Object.assign(document.createElement('a'), { href: resolveUrl(entry.url) });
             // PDFs open in a new tab
-            if (entry.url.endsWith('.pdf')) link.target = '_blank';
+            if (entry.url.toLowerCase().endsWith('.pdf')) {
+                link.target = '_blank';
+                link.rel = 'noopener';
+            }
 
             const title = makeSpan('result-title');
             const meta  = makeSpan('result-meta');
@@ -221,15 +236,19 @@
             const text  = makeSpan('result-snippet');
 
             addText(title, entry.title, typedWords, matches);
-            const section = entry.category || '';
-            category.textContent = entry.status === 'coming-soon' ? `${section} — Coming soon`
-                : section + (link.target ? ' — PDF' : '');
+            const tag = entry.status === 'coming-soon' ? 'Coming soon' : (link.target ? 'PDF' : '');
+            category.textContent = [entry.category, tag].filter(Boolean).join(' — ');
             addText(text, snippet(entry, typedWords, matches), typedWords, matches);
             meta.append(category, text);
             link.append(title, meta);
+            if (link.target) {
+                const note = makeSpan('visually-hidden');
+                note.textContent = ' (opens in a new tab)';
+                link.append(note);
+            }
             return link;
         }));
-        status.textContent = found.length === 1 ? '1 result' : `${found.length} results`;
+        announce(found.length === 1 ? '1 result' : `${found.length} results`, immediate);
     }
 
     /** Redraws open results when data arrives, unless the visitor is already moving through them. */
@@ -245,7 +264,7 @@
             searchBar.focus();
             return;
         }
-        show();
+        show(true);
         const first = resultsDiv.querySelector('a');
         if (first) first.focus();
     }
@@ -279,6 +298,11 @@
         if (e.relatedTarget && !container.contains(e.relatedTarget)) close();
     });
     document.addEventListener('pointerdown', e => {
-        if (!container.contains(e.target)) close();
+        if (!container.contains(e.target)) {
+            close();
+            if (document.activeElement && container.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        }
     });
 })();

@@ -77,7 +77,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    transition: all 0.3s ease;
 }
 
 body {
@@ -85,7 +84,7 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     overflow-wrap: break-word;
 }
 
@@ -108,7 +107,7 @@ body {
     top: 0;
     z-index: 100;
     backdrop-filter: blur(10px);
-    width: 100vw;
+    width: 100%;
 }
 
 .nav-bar {
@@ -135,6 +134,7 @@ nav a,
 .menu-toggle {
     color: var(--text-primary);
     text-decoration: none;
+    transition: color 0.3s ease;
 }
 
 .menu-toggle {
@@ -200,6 +200,7 @@ nav a:hover,
     line-height: 1.3;
     width: 240px;
     min-height: 32px;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 #searchBar:focus {
@@ -228,6 +229,7 @@ nav a:hover,
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 #searchButton:hover {
@@ -256,6 +258,7 @@ nav a:hover,
     padding: 10px 14px;
     text-decoration: none;
     border-bottom: 1px solid #2a2a2a;
+    transition: background-color 0.3s ease;
 }
 
 #searchResults a:hover,
@@ -326,7 +329,6 @@ nav a:hover,
     background-position: center 80%;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
 }
 
 .title-section {
@@ -385,7 +387,7 @@ nav a:hover,
 }
 
 .publication-title {
-    color: var(--red-heading);
+    color: var(--red-text);
     margin-bottom: 10px;
     font-size: 24px;
     font-weight: 400;
@@ -407,6 +409,7 @@ nav a:hover,
     display: block;
     width: 80px;
     height: auto;
+    transition: opacity 0.3s ease;
 }
 
 .pdf-link:hover .pdf-icon {
@@ -439,6 +442,7 @@ nav a:hover,
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .small-button:hover {
@@ -467,7 +471,7 @@ nav a:hover,
 /* The picture and the title share one grid cell, so the banner grows if the text does. */
 .hero {
     display: grid;
-    width: 100vw;
+    width: 100%;
     background-color: #000000;
     text-align: center;
     overflow: hidden;
@@ -519,6 +523,7 @@ nav a:hover,
     height: 343px;
     border-radius: 8px;
     overflow: hidden;
+    transition: transform 0.3s ease;
 }
 
 /* On the tile itself, because the tile clips anything drawn around the link */
@@ -532,7 +537,7 @@ nav a:hover,
 }
 
 .category-item a {
-    color: var(--red-heading);
+    color: var(--red-text);
     text-decoration: none;
 }
 
@@ -541,6 +546,7 @@ nav a:hover,
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: opacity 0.3s ease;
 }
 
 .category-item:hover img {
@@ -616,6 +622,23 @@ nav a:hover,
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1100px) {
+    .site-margin {
+        margin-left: 40px;
+        margin-right: 40px;
+    }
+
+    .nav-bar {
+        margin: 0 40px;
+    }
+
+    .title-section h1 {
+        font-size: clamp(40px, 5vw, 56px);
+    }
+
+    #SITE_FOOTER .copyright {
+        margin-left: 20px;
+    }
+
     .hero-image {
         height: 60vh;
         min-height: 320px;
@@ -770,9 +793,14 @@ nav a:hover,
         margin-left: 0;
         text-align: center;
     }
+}
 
-    .home #SITE_FOOTER .copyright {
-        margin-left: 20px;
-        text-align: left;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .category-item:hover {
+        transform: none;
     }
 }
