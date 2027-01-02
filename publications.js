@@ -11,14 +11,14 @@
 
 (function () {
     async function copy(text, status, done) {
-        status.textContent = '';
+        if (status) status.textContent = '';
         try {
             await navigator.clipboard.writeText(text);
-            status.textContent = done;
+            if (status) status.textContent = done;
         } catch (err) {
             console.error('[Publications] Copy failed:', err);
             // Clipboard blocked by the browser: show the text so it can be copied by hand
-            status.textContent = `Copying was blocked. Copy this instead: ${text}`;
+            if (status) status.textContent = `Copying was blocked. Copy this instead: ${text}`;
         }
     }
 
@@ -28,15 +28,18 @@
 
         box.addEventListener('click', e => {
             const button = e.target.closest('[data-action]');
-            if (!button) return;
+            if (!button || !box.contains(button)) return;
 
             if (button.dataset.action === 'copy-link') {
-                copy(box.querySelector('.pdf-link').href, status, 'Link copied.');
+                const pdfLink = box.querySelector('.pdf-link');
+                if (pdfLink) copy(pdfLink.href, status, 'Link copied.');
             } else if (button.dataset.action === 'cite') {
+                if (!citation) return;
                 citation.hidden = !citation.hidden;
                 button.setAttribute('aria-expanded', String(!citation.hidden));
             } else if (button.dataset.action === 'copy-citation') {
-                copy(box.querySelector('.citation-text').textContent.trim(), status, 'Citation copied.');
+                const citationText = box.querySelector('.citation-text');
+                if (citationText) copy(citationText.textContent.trim(), status, 'Citation copied.');
             }
         });
     });

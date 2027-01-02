@@ -9,7 +9,7 @@
 
 (function () {
     const year = document.querySelector('.current-year');
-    if (year) year.textContent = new Date().getFullYear();
+    if (year) year.textContent = Math.max(2025, new Date().getFullYear());
 
     const toggle = document.querySelector('.menu-toggle');
     if (!toggle) return;
@@ -27,7 +27,7 @@
 
     // iPhones don't always send "click" for blank areas
     document.addEventListener('pointerdown', e => {
-        if (!item.contains(e.target)) setOpen(false);
+        if (item.classList.contains('menu-open') && !item.contains(e.target)) setOpen(false);
     });
 
     document.addEventListener('keydown', e => {

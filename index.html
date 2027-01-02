@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="site.css">
 </head>
 
-<body class="home">
+<body>
     <header id="SITE_HEADER">
         <nav aria-label="Main Navigation">
             <div class="nav-bar">
@@ -62,7 +62,8 @@
             </div>
         </section>
 
-        <section class="categories site-margin">
+        <section class="categories site-margin" aria-labelledby="categories-heading">
+            <h2 id="categories-heading" class="visually-hidden">Archive Sections</h2>
             <!-- Row 1 -->
             <div class="category-item">
                 <a href="coming-soon.html">
@@ -135,10 +136,10 @@
                 <h2>Recent Additions</h2>
                 <div class="recent-items">
                     <div class="publication-box">
-                        <h3 class="publication-title"><a href="pdfs/TricycleDan_Ritual1.pdf" target="_blank">The Ritual: A Symbiosis</a></h3>
+                        <h3 class="publication-title"><a href="pdfs/TricycleDan_Ritual1.pdf" target="_blank" rel="noopener">The Ritual: A Symbiosis<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></h3>
                         <p>[Mysticism · Tractus] <i>The Ritual Series</i>.</p>
-                        <a href="pdfs/TricycleDan_Ritual1.pdf" target="_blank" class="pdf-link">
-                            <img src="images/pdf-icon.png" alt="The Ritual: A Symbiosis, PDF (opens in a new tab)" class="pdf-icon">
+                        <a href="pdfs/TricycleDan_Ritual1.pdf" target="_blank" rel="noopener" class="pdf-link">
+                            <img src="images/pdf-icon.png" alt="The Ritual: A Symbiosis, PDF (opens in a new tab)" class="pdf-icon" width="80" height="80">
                         </a>
                     </div>
                 </div>
@@ -148,7 +149,7 @@
 
     <footer id="SITE_FOOTER">
         <span class="quote">Quod Latet, Se Aperit Quaerenti</span>
-        <span class="copyright">© 2025–<span class="current-year">2026</span> The Liminal Archive</span>
+        <span class="copyright">© 2025–<span class="current-year">2027</span> The Liminal Archive</span>
     </footer>
     <script src="menu.js"></script>
     <script src="search.js"></script>
